@@ -1,0 +1,316 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rossa Linn — The Luxe Fanpage</title>
+  <meta name="description" content="Situs mewah untuk Rossa Linn — elegant showcase dengan animasi, galeri, dan efek interaktif." />
+  <style>
+    /* ====== Variables & reset ====== */
+    :root{
+      --bg:#07050a;
+      --glass: rgba(255,255,255,0.06);
+      --accent:#e8b4c8;
+      --accent-2:#9bd3ff;
+      --muted:rgba(255,255,255,0.65);
+      --card-gradient: linear-gradient(135deg, rgba(232,180,200,0.12), rgba(155,211,255,0.06));
+      --glass-border: rgba(255,255,255,0.08);
+      --radius: 18px;
+      --max-width:1200px;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font-sans);
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(155,211,255,0.035), transparent),
+                  radial-gradient(900px 400px at 90% 90%, rgba(232,180,200,0.03), transparent),
+                  var(--bg);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+      line-height:1.4;
+    }/* Layout container */
+.wrap{max-width:var(--max-width);margin:40px auto;padding:28px;}
+
+header{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px;
+}
+.brand{
+  display:flex;align-items:center;gap:14px;
+}
+.logo{
+  width:64px;height:64px;border-radius:14px;background:linear-gradient(180deg,var(--accent),var(--accent-2));
+  box-shadow:0 8px 30px rgba(0,0,0,0.6), inset 0 -4px 12px rgba(255,255,255,0.06);
+  display:grid;place-items:center;font-weight:700;color:#111;font-size:20px;
+}
+.brand h1{margin:0;font-size:20px;letter-spacing:0.6px}
+.brand p{margin:0;font-size:12px;color:var(--muted)}
+
+nav{display:flex;gap:12px}
+.btn{background:transparent;border:1px solid var(--glass-border);padding:10px 14px;border-radius:12px;font-size:14px;color:var(--muted);cursor:pointer;backdrop-filter: blur(6px);}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#0b0b0b;border:none;box-shadow:0 8px 30px rgba(232,180,200,0.12)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr 460px;gap:28px;align-items:center;margin-bottom:36px}
+.hero-card{
+  background:var(--card-gradient);border-radius:var(--radius);padding:28px;border:1px solid var(--glass-border);box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  position:relative;overflow:hidden;
+}
+.badge{position:absolute;right:18px;top:18px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.04);font-size:12px}
+
+.intro h2{margin:0 0 10px;font-size:36px}
+.intro p{margin:0;color:var(--muted);font-size:15px}
+
+/* Photo panel */
+.photo-panel{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+.photo-panel img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 900ms cubic-bezier(.2,.8,.2,1)}
+.photo-panel:hover img{transform:scale(1.08) rotateZ(-0.8deg)}
+
+/* Decorative SVG glow */
+.glow{position:absolute;inset:-30%;pointer-events:none;filter:blur(60px);opacity:0.18}
+
+/* Sections grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;border:1px solid var(--glass-border);backdrop-filter: blur(6px)}
+.card h3{margin:0 0 10px}
+.meta{font-size:13px;color:var(--muted)}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gallery a{display:block;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.04)}
+.gallery img{width:100%;height:220px;object-fit:cover;display:block;transition:transform 400ms ease}
+.gallery a:hover img{transform:scale(1.06)}
+
+/* Fancy list */
+.features{display:flex;flex-direction:column;gap:12px}
+.feature{display:flex;gap:12px;align-items:flex-start}
+.feature .dot{width:12px;height:12px;border-radius:3px;background:linear-gradient(180deg,var(--accent),var(--accent-2));margin-top:6px}
+
+/* Footer */
+footer{display:flex;justify-content:space-between;align-items:center;padding:18px;margin-top:40px;border-radius:12px;border:1px solid var(--glass-border);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+
+/* Typing / marquee */
+.marquee{width:100%;overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-block;padding-left:100%;animation:marq 18s linear infinite}
+@keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+
+/* Animated spotlight */
+.spotlight{position:fixed;right:-200px;bottom:-200px;width:500px;height:500px;border-radius:50%;pointer-events:none;filter:blur(80px);mix-blend-mode:screen;opacity:0.7;background:radial-gradient(circle at 30% 30%, rgba(232,180,200,0.45), rgba(155,211,255,0.2), transparent)}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;}
+  .grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr}
+  nav{display:none}
+  .wrap{padding:18px;margin:20px auto}
+  .photo-panel img{height:360px}
+}
+
+  </style>
+</head>
+<body>
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">RL</div>
+        <div>
+          <h1>Rossa Linn — The Luxe</h1>
+          <p>Fanpage elegant. Designed for showcase & presentation.</p>
+        </div>
+      </div>
+      <nav>
+        <button class="btn">About</button>
+        <button class="btn">Gallery</button>
+        <button class="btn">Music</button>
+        <button class="btn primary">Follow</button>
+      </nav>
+    </header><!-- HERO -->
+<section class="hero">
+  <div class="hero-card">
+    <div class="badge">OFFICIAL FAN CREATION</div>
+    <div class="glow" aria-hidden="true">
+      <!-- decorative SVG gradient -->
+      <svg width="100%" height="100%" viewBox="0 0 800 500"><defs>
+        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#e8b4c8"/><stop offset="1" stop-color="#9bd3ff"/></linearGradient>
+      </defs>
+      <rect x="0" y="0" width="800" height="500" fill="url(#g1)" opacity="0.18"/></svg>
+    </div>
+    <div class="intro">
+      <h2 id="typed">Rossa Linn — Elegance in Motion</h2>
+      <p>Pengalaman visual mewah, dikemas dengan animasi halus dan layout responsif. Foto utama dimuat lewat link — ganti sesuai kebutuhan.</p>
+    </div>
+
+    <div style="height:18px"></div>
+    <div class="features">
+      <div class="feature"><div class="dot"></div><div><strong>High-end UI</strong><div class="meta">Glassmorphism, gradients, and smooth shadows</div></div></div>
+      <div class="feature"><div class="dot"></div><div><strong>Interactive</strong><div class="meta">Hover animations, typed headline, gallery zoom</div></div></div>
+      <div class="feature"><div class="dot"></div><div><strong>Easy to edit</strong><div class="meta">Image links and text at top of file</div></div></div>
+    </div>
+  </div>
+
+  <aside class="photo-panel" id="photoPanel" aria-label="Foto Rossa Linn">
+    <!-- NOTE: change the URL below to a real image link. Keeping as link-format as requested. -->
+    <img id="mainPhoto" src="https://example.com/rossa-linn-main.jpg" alt="Rossa Linn"/>
+  </aside>
+</section>
+
+<!-- Info grid -->
+<section class="grid">
+  <div class="card">
+    <h3>About Rossa Linn</h3>
+    <p class="meta">A short bio placeholder. Replace with real biography or artist statement. This card uses subtle blur and gradient to feel luxurious.</p>
+  </div>
+  <div class="card">
+    <h3>Latest Single</h3>
+    <p class="meta">Snap — fan-made showcase. Embed player or link to streaming services here.</p>
+  </div>
+  <div class="card">
+    <h3>Stats & Fanbase</h3>
+    <p class="meta">Followers, streams, and curated gallery. Use JS to populate dynamically.</p>
+  </div>
+</section>
+
+<!-- Gallery + CTA -->
+<section class="hero-card" style="padding:22px;margin-bottom:18px">
+  <h3 style="margin-top:0">Gallery</h3>
+  <div class="gallery" id="gallery">
+    <!-- Replace the href/src with direct image links (user requested link format) -->
+    <a href="#" data-src="https://example.com/rossa-linn-1.jpg"><img src="https://example.com/rossa-linn-1.jpg" alt="Rossa Linn 1"></a>
+    <a href="#" data-src="https://example.com/rossa-linn-2.jpg"><img src="https://example.com/rossa-linn-2.jpg" alt="Rossa Linn 2"></a>
+    <a href="#" data-src="https://example.com/rossa-linn-3.jpg"><img src="https://example.com/rossa-linn-3.jpg" alt="Rossa Linn 3"></a>
+    <a href="#" data-src="https://example.com/rossa-linn-4.jpg"><img src="https://example.com/rossa-linn-4.jpg" alt="Rossa Linn 4"></a>
+  </div>
+  <div style="height:12px"></div>
+  <div class="marquee" aria-hidden="true"><div class="track">• Rossa Linn • Elegance • Fanmade • Showcase • Luxe • </div></div>
+</section>
+
+<footer>
+  <div>
+    <strong>Rossa Linn — The Luxe Fanpage</strong>
+    <div class="meta">Created with ❤️ — Edit in VSCode. Replace image links with hosted URLs.</div>
+  </div>
+  <div>
+    <button class="btn">Share</button>
+    <button class="btn primary" id="downloadBtn">Download Assets</button>
+  </div>
+</footer>
+
+  </div>  <script>
+    /* ========= Minimal, robust JS (no external libs) ========= */
+    // Config: change these to your real links or leave as-is
+    const CONFIG = {
+      mainPhoto: 'https://example.com/rossa-linn-main.jpg',
+      gallery: [
+        'https://example.com/rossa-linn-1.jpg',
+        'https://example.com/rossa-linn-2.jpg',
+        'https://example.com/rossa-linn-3.jpg',
+        'https://example.com/rossa-linn-4.jpg',
+      ]
+    };
+
+    // Safe image loader with fallback
+    function loadImageSafe(imgEl, url){
+      if(!imgEl) return;
+      const tmp = new Image();
+      tmp.onload = () => { imgEl.src = url; imgEl.classList.add('loaded') }
+      tmp.onerror = () => { imgEl.src = blankSVG(800,450); imgEl.alt = 'Gagal memuat gambar'; }
+      tmp.src = url;
+    }
+
+    function blankSVG(w,h){
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+          <rect width="100%" height="100%" fill="#1f1620" />
+          <text x="50%" y="50%" fill="#aaa" font-size="20" text-anchor="middle" alignment-baseline="middle">Image not available</text>
+        </svg>
+      `);
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded',()=>{
+      // Typed headline effect (simple)
+      typeHeadline('Rossa Linn — Elegance in Motion', document.getElementById('typed'));
+
+      // Load main photo safely
+      loadImageSafe(document.getElementById('mainPhoto'), CONFIG.mainPhoto);
+
+      // Populate gallery and setup click-to-open
+      const galleryWrap = document.getElementById('gallery');
+      if(galleryWrap){
+        const anchors = galleryWrap.querySelectorAll('a');
+        anchors.forEach((a,i)=>{
+          const real = CONFIG.gallery[i] || a.dataset.src;
+          const img = a.querySelector('img');
+          loadImageSafe(img, real);
+          a.addEventListener('click', e=>{
+            e.preventDefault();
+            openLightbox(real);
+          })
+        })
+      }
+
+      // Download assets button demonstration (creates zip-like blob of links)
+      document.getElementById('downloadBtn').addEventListener('click', ()=>{
+        const text = ['Main Photo:', CONFIG.mainPhoto, '', 'Gallery:'].concat(CONFIG.gallery).join('\n');
+        const blob = new Blob([text],{type:'text/plain'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'rossa-linn-assets.txt'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      });
+
+      // Subtle parallax on mouse move for the photo panel
+      const panel = document.getElementById('photoPanel');
+      if(panel){
+        window.addEventListener('mousemove',(e)=>{
+          const rect = panel.getBoundingClientRect();
+          const cx = rect.left + rect.width/2; const cy = rect.top + rect.height/2;
+          const dx = (e.clientX - cx)/rect.width; const dy = (e.clientY - cy)/rect.height;
+          panel.style.transform = `translate3d(${dx*8}px, ${dy*8}px, 0) rotateX(${dy*2}deg) rotateY(${dx*2}deg)`;
+        });
+        window.addEventListener('mouseleave',()=>{ panel.style.transform = ''; });
+      }
+
+    });
+
+    // Simple typing effect (non-blocking)
+    function typeHeadline(text, el){
+      if(!el) return;
+      el.textContent = '';
+      const chars = Array.from(text);
+      let i = 0;
+      const id = setInterval(()=>{
+        el.textContent += chars[i++];
+        if(i>=chars.length) clearInterval(id);
+      }, 35);
+    }
+
+    // Lightbox (minimal & accessible)
+    function openLightbox(src){
+      // create overlay
+      const overlay = document.createElement('div');
+      overlay.style.position='fixed';overlay.style.inset='0';overlay.style.display='grid';overlay.style.placeItems='center';overlay.style.background='rgba(0,0,0,0.85)';overlay.style.zIndex=9999;
+      overlay.tabIndex = -1;
+      const img = document.createElement('img'); img.src = src; img.alt='Rossa Linn — full view'; img.style.maxWidth='90%'; img.style.maxHeight='90%'; img.style.borderRadius='12px'; img.style.boxShadow='0 30px 80px rgba(0,0,0,0.8)';
+      overlay.appendChild(img);
+      overlay.addEventListener('click',()=>{ document.body.removeChild(overlay); });
+      overlay.addEventListener('keydown',(e)=>{ if(e.key==='Escape') document.body.removeChild(overlay); });
+      document.body.appendChild(overlay);
+      overlay.focus();
+    }
+
+    // Defensive measure: avoid errors on older browsers
+    (function(){
+      try{
+        // feature detection example
+        if(!('querySelector' in document)) throw new Error('Old browser');
+      }catch(e){console.warn('Compatibility mode: some features may be reduced.');}
+    })();
+  </script></body>
+</html>
